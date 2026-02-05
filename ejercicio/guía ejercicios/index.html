@@ -1,0 +1,154 @@
+const readline = require("readline");
+
+const rl = readline.createInterface({
+  input: process.stdin,
+  output: process.stdout
+});
+
+function ejercicio1() {
+  let precio = 200;
+  let iva = 16;
+  let total = precio + (precio * iva / 100);
+  console.log("El total a pagar es:", total, "Bs");
+}
+
+function ejercicio2() {
+  let lado = 40;
+  let area = lado * lado;
+  let perimetro = lado * 4;
+  console.log("Área:", area);
+  console.log("Perímetro:", perimetro);
+}
+
+function ejercicio3(nombre) {
+  console.log("Hola", nombre);
+}
+
+function ejercicio4(litros, kilometros) {
+  let consumo = litros / kilometros;
+  console.log("Has consumido", consumo, "l/km");
+}
+
+function ejercicio5() {
+  let horas = 2;
+  let minutos = 30;
+  let segundos = (horas * 3600) + (minutos * 60);
+  console.log("Total en segundos:", segundos);
+}
+
+function ejercicio6(numero) {
+  let unidades = numero % 10;
+  let decenas = Math.trunc(numero / 10);
+  console.log("Unidades:", unidades);
+  console.log("Decenas:", decenas);
+}
+
+function ejercicio7(comensales) {
+  let papas = comensales * 200;
+  let kilosPapas = papas / 1000;
+  let huevos = kilosPapas * 5;
+  let cebolla = kilosPapas * 300;
+
+  console.log(kilosPapas, "kg de papas");
+  console.log(huevos, "huevos");
+  console.log(cebolla, "gr de cebolla");
+}
+
+function ejercicio8() {
+  let a = 10;
+  let b = 30;
+  let aux = a;
+  a = b;
+  b = aux;
+  console.log("a:", a, "b:", b);
+}
+
+function ejercicio9(numero) {
+  console.log("¿Es par?:", numero % 2 === 0);
+}
+
+function ejercicio10(a, b, c) {
+  let suma = a + b + c;
+  console.log("Suma:", suma);
+  console.log("Promedio:", suma / 3);
+  console.log("Mayor:", Math.max(a, b, c));
+  console.log("Menor:", Math.min(a, b, c));
+}
+
+function ejercicio11() {
+  for (let i = 1; i <= 20000; i++) {
+    let txt = i.toString();
+    let inv = txt.split("").reverse().join("");
+    if (txt === inv) console.log(i);
+  }
+}
+
+function ejercicio12(numero) {
+  console.log("Número positivo:", Math.abs(numero));
+}
+
+function ejercicio13(km) {
+  console.log("Millas/h:", km / 1.6);
+}
+
+function ejercicio14(x, y) {
+  let aux = x;
+  x = y;
+  y = aux;
+  console.log("X:", x, "Y:", y);
+}
+
+function ejercicio15(x) {
+  let cuadrado = x * x;
+  console.log("¿Termina igual?:", Math.abs(x % 10) === Math.abs(cuadrado % 10));
+}
+
+function ejercicio16() {
+  for (let i = 1; i <= 10; i++) {
+    if (i === 5) continue;
+    if (i === 8) break;
+    console.log(i);
+  }
+}
+
+function ejercicio17(numero) {
+  for (let i = 1; i <= 10; i++) {
+    console.log(`${numero} x ${i} = ${numero * i}`);
+  }
+}
+
+function ejercicio18(nota) {
+  if (nota < 60) console.log("Reprobado");
+  else if (nota <= 89) console.log("Aprobado");
+  else if (nota <= 99) console.log("Excelente");
+  else if (nota === 100) console.log("Puntaje Perfecto");
+  else console.log("Nota inválida");
+}
+
+// MENÚ
+rl.question("Ingrese el número del ejercicio (1 al 18): ", opcion => {
+
+  switch (opcion) {
+    case "1": ejercicio1(); break;
+    case "2": ejercicio2(); break;
+    case "3":
+      rl.question("Nombre: ", n => {
+        ejercicio3(n);
+        rl.close();
+      });
+      return;
+    case "4":
+      rl.question("Litros: ", l => {
+        rl.question("Kilómetros: ", k => {
+          ejercicio4(Number(l), Number(k));
+          rl.close();
+        });
+      });
+      return;
+    case "5": ejercicio5(); break;
+    default:
+      console.log("Ejercicio no válido");
+  }
+
+  rl.close();
+});
